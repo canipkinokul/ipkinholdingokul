@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+
+    <title>İpkin Holding</title>
+    <link rel="icon" type="image/png" href="logo.png">
+  </head>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+
+  <style>
+    /*  banner için  */
+  body {
+    margin: 0;
+  }
+
+  .banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: url("banner.png") no-repeat center center;
+    background-size: cover;
+    margin-top: 56px; /* fixed navbar için */
+  }
+
+  .banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(51, 51, 51, 0.55); /* #333333 overlay */
+  }
+
+  .banner-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    color: #fff;
+  }
+
+  .banner-content h1 {
+    color: #2e7d32;
+    font-weight: bold;
+  }
+ /*  altı çizgili yazılar için  */
+
+.section-link {
+  position: relative;
+  color: #333333;
+  font-size: 2.3rem;
+  text-decoration: none;
+  padding-bottom: 5px;
+  display: inline-block;
+ transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.section-link:hover {
+  transform: scale(1.15);
+  color: #2e7d32;
+}
+
+
+.section-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #2e7d32;
+}
+/* şirketlerimiz kısmız */
+.company-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 15px;
+  position: relative;
+  padding-left: 15px;
+}
+
+/* Sol yeşil vurgu çizgisi */
+.company-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: 4px;
+  height: 80%;
+  background-color: #2e7d32;
+}
+
+.company-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555555;
+}
+
+/* Carousel tasarımı */
+.company-carousel {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Okları biraz koyulaştıralım */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1);
+}
+.btn-visit {
+  background-color: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+  padding: 12px 30px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-visit:hover {
+  background-color: #1b5e20;
+  border-color: #1b5e20;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.btn-visit:focus {
+  box-shadow: none;
+}
+/* iletişim */
+#iletisim {
+  background-color: #333333;
+}
+
+#iletisim h1 {
+  color: white;
+}
+
+/* Form alanı */
+#iletisim + .row {
+  background-color: #333333;
+  padding: 40px 0;
+}
+
+#iletisim form label,
+#iletisim form {
+  color: white;
+}
+
+/* Sağ taraf */
+.contact-info {
+  color: white;
+  padding-left: 40px;
+}
+
+.contact-info h3 {
+  color: #2e7d32;
+  margin-bottom: 25px;
+}
+
+.contact-info p {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.contact-info i {
+  color: #2e7d32;
+  font-size: 1.3rem;
+  margin-right: 10px;
+}
+
+/* Alt açıklama */
+.contact-note {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  color: #cccccc;
+}
+
+/* Gönder butonu yeşil */
+#iletisim button {
+  background-color: #2e7d32;
+  border: none;
+}
+
+#iletisim button:hover {
+  background-color: #256428;
+}
+#iletisimBtn {
+  background-color: #2e7d32;
+  border: none;
+  padding: 10px 30px;
+  font-size: 1.1rem;
+}
+
+#iletisimBtn:hover {
+  background-color: #256428;
+}
+.footer {
+  background-color: #333333;
+  color: #cccccc;
+  padding: 15px 0;
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: #cccccc;
+  text-decoration: none;
+  margin-left: 15px;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: #2e7d32;
+}
+
+
+</style>
+
+  <body>
+
+
+  <div class="row" id="ana">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#ana"><img src="Logo2.png" style=" width: 40px; height: 30px;">İpkin Holding</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link active" aria-current="page" href="#">Hakımızda</a>
+        <a class="nav-link active" aria-current="page" href="#">İletişim</a>
+        <a class="nav-link active" aria-current="page" href="#sirketler">Şirketlerimiz</a>
+      </div>
+    </div>
+  </div>
+</nav>
+</div>
+
+
+
+
+<section class="banner">
+  <div class="banner-overlay"></div>
+
+  <div class="container banner-content d-flex flex-column justify-content-center text-center">
+    <h1 class="display-5">Yarınlara Hep Birlikte</h1>
+    <p class="lead mt-3">
+      Burası sizin eviniz.<br>
+      İpkin Holding’e Hoş Geldiniz.
+    </p>
+  </div>
+</section>
+
+
+
+
+
+<div class="container">
+
+
+
+
+
+<div class="container my-5">
+  <div class="row text-center">
+
+    <div class="col">
+      <a href="#sirketler" class="section-link">Şirketler</a>
+    </div>
+
+    <div class="col">
+      <a href="#hakkimizda" class="section-link">Hakkımızda</a>
+    </div>
+
+    <div class="col">
+      <a href="#iletisim" class="section-link">İletişim</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- dik çizgi -->
+  <div class="row justify-content-center">
+    <div class="col-auto">
+      <div class="border-start border-4 mx-auto" style="height:100px; border-left-color:#2e7d32 !important;"></div>
+    </div>
+  </div>
+
+
+<div class="row" style=" color: #333333; text-align: center; padding: 40px;" id="sirketler">
+  <h1>Şirketlerimiz</h1>
+</div>
+
+  <div class="row align-items-center">
+
+    <!-- SOL TARAF: METİN -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <h2 class="company-title">Atılım Bank</h2>
+      <p class="company-text">
+        Atılım Bank, 2019 yılında İpkin Holding bünyesinde, yenilikçi ve güvenilir
+        bankacılık anlayışıyla kurulmuştur. 2020 yılında İzmir’de açılan ilk
+        şubesiyle faaliyetlerine başlayan Atılım Bank, bugün Türkiye genelinde
+        3 şubesi ile bireysel ve ticari müşterilerine modern, hızlı ve
+        erişilebilir finansal çözümler sunmaktadır.
+        <br><br>
+        Dijital altyapısı ve sürdürülebilir büyüme vizyonuyla Atılım Bank,
+        geleceğin bankacılığını bugünden inşa etmeyi hedeflemektedir.
+        <br><br>
+        <button type="button" class="btn btn-visit btn-lg" onclick="yakinda()">Ziyaret Et</button>
+
+
+      </p>
+    </div>
+
+    <!-- SAĞ TARAF: CAROUSEL -->
+    <div class="col-lg-6">
+      <div id="carouselExampleIndicators" class="carousel slide company-carousel" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner rounded">
+          <div class="carousel-item active">
+            <img src="bank1.png" class="d-block w-100 " alt="" style=" height: 700px; ">
+          </div>
+          <div class="carousel-item">
+            <img src="bank2.png" class="d-block w-100 " alt="" style=" height: 700px; ">
+          </div>
+          <div class="carousel-item">
+            <img src="bank3.png" class="d-block w-100 " alt="" style=" height: 700px; ">
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+<div class="row align-items-center mt-5" style=" padding-top: 50 px;">
+
+  <!-- SOL TARAF: CAROUSEL -->
+  <div class="col-lg-6 mb-4 mb-lg-0">
+    <div id="carouselMotorsports" class="carousel slide company-carousel" data-bs-ride="carousel">
+
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselMotorsports" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselMotorsports" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselMotorsports" data-bs-slide-to="2"></button>
+      </div>
+
+      <div class="carousel-inner rounded">
+        <div class="carousel-item active">
+          <img src="f1.png" class="d-block w-100" style="height:700px;" alt="">
+        </div>
+        <div class="carousel-item">
+          <img src="motor2.png" class="d-block w-100" style="height:700px;" alt="">
+        </div>
+        <div class="carousel-item">
+          <img src="motor3.png" class="d-block w-100" style="height:700px;" alt="">
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselMotorsports" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselMotorsports" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- SAĞ TARAF: METİN -->
+  <div class="col-lg-6">
+    <h2 class="company-title">İpkin MotorSports</h2>
+    <p class="company-text">
+      İpkin MotorSports, İpkin Holding çatısı altında motor sporları ve yüksek
+      performanslı otomotiv alanında faaliyet göstermek üzere kurulmuştur.
+      Pist yarışları, özel modifikasyon projeleri ve motorsporları
+      organizasyonlarıyla adrenalin ve mühendisliği bir araya getirmeyi
+      hedeflemektedir.
+      <br><br>
+      Yenilikçi yaklaşımı, profesyonel ekibi ve yarış ruhuyla İpkin MotorSports,
+      Türkiye’de motor sporları kültürünü ileri taşımayı amaçlamaktadır.
+      <br><br>
+      <button type="button" class="btn btn-visit btn-lg" onclick="yakinda()">
+        Ziyaret Et
+      </button>
+    </p>
+  </div>
+
+</div>
+
+
+<!-- çizgi dik -->
+  <div class="row justify-content-center" style=" padding: 40px;">
+    <div class="col-auto">
+      <div class="border-start border-4 mx-auto" style="height:100px; border-left-color:#2e7d32 !important;"></div>
+    </div>
+  </div>
+
+<div class="row" style=" color: #333333; text-align: center; padding: 40px;" id="hakkimizda">
+  <h1>Hakkımızda</h1>
+</div>
+
+<div class="container my-5">
+  <div class="row align-items-center">
+
+    <!-- SOL TARAF: METİN -->
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <h2 class="company-title">Hakkımızda</h2>
+
+      <p class="company-text">
+        İpkin Holding, vizyoner girişimci Can İpkin tarafından 2018 yılında
+        kurulan İpkin Company Limited ile temellerini atmış, kısa sürede
+        farklı sektörlerde hayata geçirdiği projelerle büyüyerek güçlü
+        bir yapıya kavuşmuştur.
+
+        <br><br>
+
+        Holding bünyesinde yer alan Atılım Bank, modern bankacılık anlayışıyla
+        finans sektöründe hizmet verirken; İpkin MotorSports ise yüksek
+        performans, teknoloji ve uluslararası vizyonu temsil eden güçlü
+        bir adım olarak öne çıkmaktadır.
+
+        <br><br>
+
+        İpkin Holding olarak yalnızca bugünü değil geleceği de inşa etmeyi
+        hedefliyor; yenilikçi projelerimizle global ölçekte değer üretmeyi
+        amaçlıyoruz.
+      </p>
+
+      <a href="#hakkimizda" class="btn btn-visit btn-lg mt-3">
+        Hakkımızda
+      </a>
+    </div>
+
+    <!-- SAĞ TARAF: CAROUSEL -->
+    <div class="col-lg-6">
+      <div id="carouselExampleIndicators2" class="carousel slide company-carousel" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselExampleIndicators2" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselExampleIndicators2" data-bs-slide-to="1"></button>
+        </div>
+
+        <div class="carousel-inner rounded">
+          <div class="carousel-item active">
+            <img src="tower.png" class="d-block w-100" style="height:700px; object-fit:cover;" alt="">
+          </div>
+          <div class="carousel-item">
+            <img src="f1.png" class="d-block w-100" style="height:700px; object-fit:cover;" alt="">
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators2" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators2" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- dik çizgi -->
+  <div class="row justify-content-center" style=" padding: 40px;">
+    <div class="col-auto">
+      <div class="border-start border-4 mx-auto" style="height:100px; border-left-color:#2e7d32 !important;"></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="row" style=" color: #333333; text-align: center; padding: 40px;" id="iletisim">
+  <h1>İletişim</h1>
+</div>
+<div class="row" style=" color: white; margin: auto;">
+  <div class="col-6">
+<form>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Adınız Soy Adınız</label>
+    <input type="name" class="form-control" id="" aria-describedby="emailHelp">
+  </div>
+<div class="mb-3">
+  <label for="exampleFormControlTextarea1" class="form-label">Mesajınız</label>
+  <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+</div>
+
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Ben robot değilim</label>
+  </div>
+<button type="reset" id="iletisimBtn" class="btn btn-success">Gönder</button>
+</form>
+</div>
+
+<div class="col-6">
+<div class="col-6 contact-info">
+  <h3>Bize Ulaşmanın Diğer Yolları</h3>
+
+  <p>
+    <i class="bi bi-telephone-fill"></i>
+    <strong>Telefon:</strong> 0530 186 80 09
+  </p>
+
+  <p>
+    <i class="bi bi-instagram"></i>
+    <strong>Instagram:</strong> @canipkin
+  </p>
+
+  <p>
+    <i class="bi bi-envelope-fill"></i>
+    <strong>E-Posta:</strong> info@ipkinholding.com
+  </p>
+
+  <p class="contact-note">
+    Çalışma saatlerimiz hafta içi 09:00 – 18:00 arasındadır.  
+    Taleplerinize en kısa sürede dönüş sağlanır.
+  </p>
+</div>
+
+
+</div>
+</div>
+ 
+
+ <footer class="footer">
+  <div class="container text-center">
+    <span>© 2026 İpkin Holding. Tüm hakları saklıdır.</span>
+  </div>
+</footer>
+
+
+
+
+
+
+<script>
+  function yakinda() {
+    alert("Bu özellik yakında eklenecek 🚧");
+  }
+    document.getElementById("iletisimBtn").addEventListener("click", function () {
+    alert("Talebiniz alındı, en kısa sürede sizinle iletişime geçilecektir.");
+  });
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js" integrity="sha384-7+zCNj/IqJ95wo16oMtfsKbZ9ccEh31eOz1HGyDuCQ6wgnyJNSYdrPa03rtR1zdB" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js" integrity="sha384-QJHtvGhmr9XOIpI6YVutG+2QOK9T+ZnN4kzFN1RtK3zEFEIsxhlmWl5/YESvpZ13" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
